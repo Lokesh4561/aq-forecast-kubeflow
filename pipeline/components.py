@@ -7,7 +7,7 @@ from kfp import dsl
 from kfp.dsl import Dataset, Input, Metrics, Model, Output
 
 BASE_IMAGE = "python:3.11-slim"
-PKGS = ["pandas==2.2.3", "numpy==2.1.3", "scikit-learn==1.5.2", "joblib==1.4.2", "requests==2.32.3"]
+PKGS = ["pandas==2.2.3", "numpy==2.1.3", "scikit-learn==1.5.2", "joblib==1.4.2", "requests>=2.33,<3"]
 
 
 @dsl.component(base_image=BASE_IMAGE, packages_to_install=PKGS)
