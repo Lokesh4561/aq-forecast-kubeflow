@@ -1,1 +1,29 @@
-{"note": "filled in by the first Train run"}
+{
+  "run": "aq-pm25-forecast-2026-11-26-13-57-14-352901",
+  "offline": false,
+  "tasks": {
+    "evaluate": {
+      "mae": 7.24,
+      "rmse": 10.39,
+      "baseline_mae": 10.12,
+      "improvement_vs_baseline_pct": 28.5,
+      "promoted": 1
+    },
+    "ingest": {
+      "rows": 28800,
+      "cities": 20
+    },
+    "train": {
+      "train_rows": 24900,
+      "test_rows": 3360
+    },
+    "validate": {
+      "pm25_null_rate": 0.0,
+      "duplicate_rows": 0,
+      "out_of_range_rows": 0,
+      "max_city_lag_hours": 0.0,
+      "clean_rows": 28800
+    }
+  },
+  "published": true
+}
