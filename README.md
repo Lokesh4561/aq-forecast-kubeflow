@@ -26,7 +26,16 @@ ingest ──► validate ──► train ──► evaluate ──► [if bette
 
 ## Results
 
-Each weekly run writes all task metrics to [`artifacts/run_summary.json`](artifacts/run_summary.json): rows, null rate, MAE, baseline MAE, % improvement, and whether the model was promoted.
+Latest run (60 days of hourly data, 20 cities, last 7 days held out, 3-hour-ahead forecast):
+
+| Metric | Value |
+|---|---|
+| Rows ingested | 28,800 (0% nulls, 0 duplicates) |
+| Model MAE | **7.24 µg/m³** |
+| Baseline MAE (no change) | 10.12 µg/m³ |
+| Improvement | **28.5% better than baseline → model promoted** |
+
+Every weekly run updates [`artifacts/run_summary.json`](artifacts/run_summary.json).
 
 ## Run it
 
