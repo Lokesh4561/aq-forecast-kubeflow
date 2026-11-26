@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+local_outputs/
+artifacts/model.joblib
+pipeline.yaml
+.venv/

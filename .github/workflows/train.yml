@@ -1,0 +1,32 @@
+name: Train (Kubeflow pipeline on real data)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * 1"   # every Monday 07:47 IST
+permissions:
+  contents: write
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the pipeline with kfp.local (ingest -> validate -> train -> evaluate -> publish)
+        run: python run_local.py --past-days 60
+      - name: Keep the trained model as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: artifacts/
+      - name: Commit the run summary and model card
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add artifacts/run_summary.json
+          git add artifacts/model_card.json 2>/dev/null || true
+          git commit -m "Weekly training run: metrics and model card" || echo "nothing to commit"
+          git push
