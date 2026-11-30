@@ -1,6 +1,6 @@
 {
+  "features": 15.0,
   "framework": "scikit-learn",
   "horizon_hours": 3.0,
-  "features": 15.0,
   "stage": "production"
 }

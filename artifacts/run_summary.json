@@ -1,12 +1,12 @@
 {
-  "run": "aq-pm25-forecast-2026-11-26-13-57-14-352901",
+  "run": "aq-pm25-forecast-2026-11-30-11-42-26-225700",
   "offline": false,
   "tasks": {
     "evaluate": {
-      "mae": 7.24,
-      "rmse": 10.39,
-      "baseline_mae": 10.12,
-      "improvement_vs_baseline_pct": 28.5,
+      "mae": 7.67,
+      "rmse": 11.66,
+      "baseline_mae": 11.52,
+      "improvement_vs_baseline_pct": 33.5,
       "promoted": 1
     },
     "ingest": {
